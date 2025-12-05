@@ -1,0 +1,733 @@
+/* style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #000000 0%, rgb(72, 17, 17) 50%, #6d0808 100%),#000000 0%;
+    color: #f0f0f0;
+    min-height: 100vh;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #ff0000, #8e0707, #690f0f, #350505, #000000);
+    background-size: 400% 100%;
+    animation: gradientMove 8s ease infinite;
+}
+
+@keyframes gradientMove {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Сетка из точек на фоне */
+header::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: -1;
+    opacity: 0.5;
+}
+
+.header-container {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.name {
+    font-size: 3.5rem;
+    font-weight: 800;
+    background: linear-gradient(45deg, #ff0202, #730d0a, #680101);
+    -webkit-background-clip: text;
+    text-shadow:#000000 0px 2px 70px;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+    
+
+}
+
+
+
+.name::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, #ffe85488, #ffd6507d);
+    border-radius: 2px;
+}
+
+.title {
+    font-size: 1.3rem;
+    color: #a0a0a0;
+    font-weight: 300;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.8;
+    
+}
+
+
+.bio {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    max-width: 1200px;
+    
+}
+
+.bio-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    
+}
+
+.bio-text {
+    flex: 1;
+}
+
+.igor1 {
+    width: 300px;
+    height: auto;
+    border-radius: 10px;
+    flex-shrink: 0;
+    animation: fadeInUp 5s ease-out forwards;
+}
+
+/* Для мобильных */
+@media (max-width: 768px) {
+    .bio-content {
+        flex-direction: column;
+    }
+    
+    .igor1 {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
+
+.bio h1 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    color: #ffffff;
+    position: relative;
+    padding-bottom: 15px;
+    text-align: center;
+}
+
+.bio h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 30rem;
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #ffe85488, #ffd6507d);
+    border-radius: 2px;
+
+}
+
+
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .igor1 {
+        float: none;
+        width: 100%;
+        max-width: 400px;
+        margin: 20px auto;
+        display: block;
+    }
+}
+
+.bio p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: #d0d0d0;
+    line-height: 1.8;
+}
+
+
+.bio p:first-of-type {
+    display: inline-block;
+    background: rgba(255, 107, 107, 0.1);
+    padding: 8px 20px;
+    border-radius: 50px;
+    margin-right: 15px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 107, 107, 0.2);
+    color: #cacaca;
+}
+
+
+.bio p:nth-of-type(2),
+.bio p:nth-of-type(3) {
+    display: inline-block;
+    background: rgba(255, 107, 107, 0.1);
+    padding: 8px 20px;
+    border-radius: 50px;
+    margin-right: 15px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 107, 107, 0.2);
+    color: #cacaca;
+}
+
+
+.bio p:last-of-type {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 4px solid #ffe85488;
+    margin-top: 20px;
+    font-size: 1.15rem;
+}
+
+
+.bio strong {
+    color: #ffe85488;
+    font-weight: 600;
+}
+
+
+.decoration {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(78, 205, 196, 0.1) 0%, transparent 70%);
+    z-index: -1;
+}
+
+.decoration:nth-child(1) {
+    top: -100px;
+    right: -100px;
+}
+
+.decoration:nth-child(2) {
+    bottom: -100px;
+    left: -100px;
+    background: radial-gradient(circle, rgba(255, 107, 107, 0.1) 0%, transparent 70%);
+}
+
+
+@media (max-width: 768px) {
+    header {
+        padding: 25px;
+        margin: 10px;
+    }
+    
+    .name {
+        font-size: 2.5rem;
+    }
+    
+    .title {
+        font-size: 1.1rem;
+    }
+    
+    .bio {
+        padding: 25px;
+    }
+    
+    .bio h1 {
+        font-size: 1.8rem;
+    }
+    
+    .bio p {
+        font-size: 1rem;
+    }
+    
+    .bio p:nth-of-type(2),
+    .bio p:nth-of-type(3) {
+        display: block;
+        margin-right: 0;
+    }
+}
+
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header-container, .bio {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.bio {
+    animation-delay: 0.3s;
+    opacity: 0;
+}
+
+
+.bio p:last-of-type:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #ff5252, #3dbcb4);
+}
+
+/* Стили для горизонтального скроллера */
+.photo-scroller-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+    animation-delay: 0.4s;
+}
+
+.scroller-title {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    color: #ffffff;
+    position: relative;
+    padding-bottom: 15px;
+    text-align: center;
+}
+
+.scroller-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #ffe85488, #ffd6507d);
+    border-radius: 2px;
+}
+
+.photo-scroller-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.photo-scroller {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.photo-scroller::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.scroller-item {
+    flex: 0 0 auto;
+    width: 300px;
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+.scroller-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.scroller-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.scroller-item:hover .scroller-img {
+    transform: scale(1.05);
+}
+
+.scroller-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scroller-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #ffe85488;
+    color: #ffe854;
+}
+
+.scroller-btn-left {
+    left: 20px;
+}
+
+.scroller-btn-right {
+    right: 20px;
+}
+
+.scroller-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.scroller-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.scroller-dot:hover,
+.scroller-dot.active {
+    background: #ffe85488;
+    transform: scale(1.2);
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .photo-scroller-section {
+        padding: 25px;
+        margin: 20px 10px;
+    }
+    
+    .scroller-title {
+        font-size: 1.8rem;
+    }
+    
+    .scroller-item {
+        width: 250px;
+        height: 350px;
+    }
+    
+    .scroller-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+    
+    .scroller-btn-left {
+        left: 10px;
+    }
+    
+    .scroller-btn-right {
+        right: 10px;
+    }
+}
+
+/* Стили для раздела с отзывами (упрощенный вариант) */
+.reviews-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+    animation-delay: 0.6s;
+}
+
+.reviews-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #4ecdc4, #44a08d, #1abc9c, #16a085, #000000);
+    background-size: 400% 100%;
+    animation: gradientMove 8s ease infinite;
+}
+
+.reviews-title {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: #ffffff;
+    position: relative;
+    padding-bottom: 15px;
+    text-align: center;
+}
+
+.reviews-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #4ecdc4, #44a08d);
+    border-radius: 2px;
+}
+
+.reviews-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.review-card {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(78, 205, 196, 0.4);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.review-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(78, 205, 196, 0.1), transparent);
+    transition: left 0.6s ease;
+    z-index: 0;
+}
+
+.review-card:hover::before {
+    left: 100%;
+}
+
+.review-name {
+    font-size: 1.4rem;
+    color: #ffffff;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
+    padding-bottom: 10px;
+}
+
+.review-name::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, #4ecdc4, #44a08d);
+    border-radius: 1px;
+    transition: width 0.3s ease;
+}
+
+.review-card:hover .review-name::after {
+    width: 80px;
+}
+
+.review-text {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+}
+
+.review-text p {
+    color: #d0d0d0;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    text-align: justify;
+}
+
+/* Цветовые акценты для разных карточек */
+.review-card:nth-child(1) .review-name::after { background: linear-gradient(90deg, #ff6b6b, #ff5252); }
+.review-card:nth-child(2) .review-name::after { background: linear-gradient(90deg, #4ecdc4, #44a08d); }
+.review-card:nth-child(3) .review-name::after { background: linear-gradient(90deg, #ffe854, #ffd650); }
+.review-card:nth-child(4) .review-name::after { background: linear-gradient(90deg, #8e44ad, #9b59b6); }
+.review-card:nth-child(5) .review-name::after { background: linear-gradient(90deg, #e74c3c, #c0392b); }
+.review-card:nth-child(6) .review-name::after { background: linear-gradient(90deg, #1abc9c, #16a085); }
+.review-card:nth-child(7) .review-name::after { background: linear-gradient(90deg, #3498db, #2980b9); }
+.review-card:nth-child(8) .review-name::after { background: linear-gradient(90deg, #f39c12, #e67e22); }
+
+/* Анимация для карточек при появлении */
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.review-card {
+    animation: cardAppear 0.5s ease-out forwards;
+    opacity: 0;
+}
+
+/* Задержки для анимации появления */
+.review-card:nth-child(1) { animation-delay: 0.1s; }
+.review-card:nth-child(2) { animation-delay: 0.2s; }
+.review-card:nth-child(3) { animation-delay: 0.3s; }
+.review-card:nth-child(4) { animation-delay: 0.4s; }
+.review-card:nth-child(5) { animation-delay: 0.5s; }
+.review-card:nth-child(6) { animation-delay: 0.6s; }
+.review-card:nth-child(7) { animation-delay: 0.7s; }
+.review-card:nth-child(8) { animation-delay: 0.8s; }
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .reviews-section {
+        padding: 25px 20px;
+        margin: 20px 10px;
+    }
+    
+    .reviews-title {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+    
+    .reviews-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .review-card {
+        padding: 25px 20px;
+        min-height: 180px;
+    }
+    
+    .review-name {
+        font-size: 1.3rem;
+    }
+    
+    .review-text p {
+        font-size: 1rem;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .reviews-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Дополнительные эффекты при клике */
+.review-card.active {
+    border-color: rgba(78, 205, 196, 0.6);
+    box-shadow: 0 0 0 2px rgba(78, 205, 196, 0.2), 0 15px 30px rgba(0, 0, 0, 0.4);
+    transform: scale(1.02);
+}
+
+/* Кавычки для отзывов */
+.review-text::before {
+    content: '';
+    font-size: 4rem;
+    color: rgba(78, 205, 196, 0.2);
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    font-family: serif;
+    z-index: 0;
+    transition: all 0.3s ease;
+}
+
+.review-card:hover .review-text::before {
+    color: rgba(78, 205, 196, 0.4);
+    transform: scale(1.1);
+}
